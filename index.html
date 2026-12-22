@@ -1,239 +1,128 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A História de Toquinho | O Poeta do Violão</title>
-    <style>
-        /* Estilos Gerais (CSS) */
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>História de Cantores — Os grandes nomes da música brasileira</title>
+  <meta name="description" content="Páginas biográficas pesquisadas com fontes sobre grandes nomes da música brasileira: Vinicius de Moraes, Chico Buarque, Caetano Veloso e Toquinho. Trajetória por década, discografia verificada e vídeos oficiais.">
+  <meta name="author" content="História de Cantores">
+  <meta name="theme-color" content="#101210">
 
-        :root {
-            --cor-fundo: #fdfbf7; /* Tom de papel antigo */
-            --cor-texto: #333333;
-            --cor-destaque: #c5a059; /* Dourado envelhecido */
-            --cor-fundo-secao: #ffffff;
-        }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="História de Cantores">
+  <meta property="og:description" content="Vinicius de Moraes, Chico Buarque, Caetano Veloso e Toquinho: biografia por década, discografia verificada e vídeos oficiais, com fontes citadas.">
+  <meta property="og:url" content="https://thiagoogestor.github.io/historiadecantores/">
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Vinicius.jpg/1280px-Vinicius.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-        body {
-            font-family: 'Lato', sans-serif;
-            background-color: var(--cor-fundo);
-            color: var(--cor-texto);
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            color: #1a1a1a;
-        }
-
-        /* Cabeçalho Hero */
-        header {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=2070&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-            padding: 20px;
-        }
-
-        header h1 {
-            font-size: 4rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        header p {
-            font-size: 1.5rem;
-            font-style: italic;
-        }
-
-        /* Container Principal */
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        /* Seções da Linha do Tempo */
-        .timeline-section {
-            background: var(--cor-fundo-secao);
-            margin-bottom: 60px;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border-left: 5px solid var(--cor-destaque);
-            transition: transform 0.3s ease;
-        }
-
-        .timeline-section:hover {
-            transform: translateY(-5px);
-        }
-
-        .timeline-date {
-            color: var(--cor-destaque);
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .content-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        @media(min-width: 768px) {
-            .content-grid {
-                grid-template-columns: 1fr 1fr; /* Texto na esquerda, midia na direita */
-                align-items: center;
-            }
-        }
-
-        /* Imagens */
-        .img-container img {
-            width: 100%;
-            border-radius: 4px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        }
-
-        .caption {
-            font-size: 0.85rem;
-            color: #666;
-            text-align: center;
-            margin-top: 5px;
-            font-style: italic;
-        }
-
-        /* Vídeos Responsivos */
-        .video-wrapper {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 */
-            height: 0;
-            overflow: hidden;
-            border-radius: 4px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        }
-
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        /* Rodapé */
-        footer {
-            background-color: #1a1a1a;
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
-            margin-top: 60px;
-        }
-        
-        .destaque-texto {
-            font-size: 1.1rem;
-            border-left: 3px solid var(--cor-destaque);
-            padding-left: 15px;
-            margin: 20px 0;
-            font-style: italic;
-            color: #555;
-        }
-
-    </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23101210'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23c9d69a' font-family='Georgia,serif'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <header>
-        <h1>Toquinho</h1>
-        <p>"A vida tem sempre razão"</p>
-    </header>
-
-    <div class="container">
-        
-        <div style="text-align: center; margin-bottom: 60px;">
-            <h2>Antonio Pecci Filho</h2>
-            <p>Conheça a trajetória de um dos maiores violonistas do Brasil, do apelido de infância aos palcos do mundo.</p>
-        </div>
-
-        <section class="timeline-section">
-            <span class="timeline-date">1946 – 1960</span>
-            <h2>Infância e O "Toquinho" de Gente</h2>
-            <div class="content-grid">
-                <div>
-                    <p>Nascido em São Paulo, o apelido "Toquinho" foi dado por sua mãe, que o achava pequeno demais: "meu toquinho de gente".</p>
-                    <p>Aos 14 anos, sua vida mudou ao encontrar o violão. Teve aulas com o mestre <strong>Paulinho Nogueira</strong>, que lhe deu a base popular, e aprimorou a técnica clássica com Isaias Sávio.</p>
-                    <p>Essa formação sólida fez dele um instrumentista virtuoso antes mesmo de ser cantor.</p>
-                </div>
-                <div class="img-container">
-                    <img src="https://images.unsplash.com/photo-1466085526362-d277d33b8a1e?q=80&w=2070&auto=format&fit=crop" alt="Violão Clássico">
-                    <p class="caption">O instrumento que virou extensão do seu corpo.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="timeline-section">
-            <span class="timeline-date">1970 – 1980</span>
-            <h2>A Era de Ouro com Vinicius de Moraes</h2>
-            <div class="content-grid">
-                <div>
-                    <p>O encontro que definiu a MPB. Vinicius de Moraes convidou o jovem Toquinho para uma temporada na Argentina, na boate <em>La Fusa</em>.</p>
-                    <div class="destaque-texto">
-                        "Foram 10 anos de uma simbiose perfeita entre poeta e violonista, gerando mais de 120 canções."
-                    </div>
-                    <p>Juntos, criaram hinos como "Tarde em Itapuã", "Regra Três" e "O Velho e a Flor". A parceria só terminou com a morte do Poeta em 1980.</p>
-                </div>
-                <div class="video-wrapper">
-                    <iframe src="https://www.youtube.com/embed/w1j6i02GgCg" title="Tarde em Itapuã" allowfullscreen></iframe>
-                </div>
-            </div>
-        </section>
-
-        <section class="timeline-section">
-            <span class="timeline-date">Anos 80</span>
-            <h2>Carreira Solo e o Fenômeno "Aquarela"</h2>
-            <div class="content-grid">
-                <div class="video-wrapper">
-                    <iframe src="https://www.youtube.com/embed/h8pT9w6p-Fk" title="Aquarela Toquinho" allowfullscreen></iframe>
-                </div>
-                <div>
-                    <p>Após a perda de Vinicius, Toquinho provou seu valor solo. Em 1983, lança <strong>"Aquarela"</strong>.</p>
-                    <p>A música estourou primeiro na Itália e depois conquistou o Brasil, tornando-se sua canção mais icônica. </p>
-                    <p>Nessa época, Toquinho mergulhou no universo infantil com o projeto <em>"Casa de Brinquedos"</em> e <em>"A Arca de Noé"</em>, criando músicas eternas como "O Caderno".</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="timeline-section">
-            <span class="timeline-date">Atualmente</span>
-            <h2>O Legado Vivo</h2>
-            <div class="content-grid">
-                <div>
-                    <p>Com mais de 50 anos de carreira, Toquinho continua na estrada.</p>
-                    <p>Ele é um dos últimos guardiões da técnica e da batida original da Bossa Nova. Seus shows atuais são celebrações da música brasileira, frequentemente acompanhado por novas vozes femininas, mantendo viva a estrutura que consagrou com Vinicius.</p>
-                </div>
-                <div class="img-container">
-                    <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=2070&auto=format&fit=crop" alt="Ambiente de Show">
-                    <p class="caption">Toquinho segue lotando casas de show pelo mundo.</p>
-                </div>
-            </div>
-        </section>
-
+  <nav class="nav" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <a class="marca" href="index.html">História de <strong>Cantores</strong></a>
+      <ul>
+        <li><a href="#cantores">Cantores</a></li>
+        <li><a href="#projeto">O projeto</a></li>
+      </ul>
     </div>
+  </nav>
 
-    <footer>
-        <p>Desenvolvido como homenagem à Música Popular Brasileira.</p>
-    </footer>
+  <header class="hero hero-home" id="topo">
+    <p class="kicker">Música brasileira, com pesquisa e fontes</p>
+    <h1>História de Cantores</h1>
+    <p class="frase">“A vida é arte do encontro, embora haja tanto desencontro pela vida.”</p>
+    <p class="nascimento">Vinicius de Moraes &amp; Baden Powell, “Samba da bênção”</p>
+  </header>
 
+  <main class="container" id="conteudo">
+    <section id="cantores" aria-labelledby="cantores-titulo">
+      <h2 id="cantores-titulo">Os cantores</h2>
+      <p class="secao-intro">
+        Cada página conta a trajetória completa do artista, década a década, com discografia
+        verificada, vídeos oficiais testados e as fontes citadas ao final.
+      </p>
+      <div class="grade-cantores" id="grade-cantores"></div>
+    </section>
+
+    <section id="projeto" aria-labelledby="projeto-titulo">
+      <h2 id="projeto-titulo">Sobre o projeto</h2>
+      <div class="sobre-projeto">
+        <p>
+          O <strong>História de Cantores</strong> nasceu para contar, com o cuidado de uma
+          pesquisa, a trajetória dos grandes nomes da música brasileira — sem achismo e sem
+          texto copiado. Cada capítulo é construído a partir de fontes confiáveis: sites
+          oficiais dos artistas, o Dicionário Cravo Albin, o IMMuB, a Enciclopédia Itaú
+          Cultural, a Discografia Brasileira e outras, sempre citadas na própria página.
+        </p>
+        <ul>
+          <li><strong>Trajetória por década</strong>, com os fatos principais de cada fase da vida e da carreira;</li>
+          <li><strong>Discografia verificada</strong>, álbum a álbum — faixas completas onde há fonte, destaques onde não há, com selo diferenciando um do outro;</li>
+          <li><strong>Vídeos oficiais testados</strong> um a um antes da publicação — nada de embed quebrado;</li>
+          <li><strong>Fotografias de licença livre</strong> (Wikimedia Commons), com autor e licença creditados.</li>
+        </ul>
+        <p>
+          Quatro capítulos já estão no ar: Vinicius de Moraes, Chico Buarque, Caetano Veloso
+          e Toquinho. Novos cantores entram no mesmo padrão — a estrutura foi feita para crescer.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="marca">História de Cantores</div>
+    <p>
+      Projeto dedicado a contar, com pesquisa e fontes, a trajetória dos grandes nomes da música brasileira.
+    </p>
+  </footer>
+
+  <script src="data/artistas.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var grade = document.getElementById("grade-cantores");
+      (window.ARTISTAS || []).forEach(function (c) {
+        var a = document.createElement("a");
+        a.className = "card-cantor";
+        a.href = c.slug + ".html";
+
+        var img = document.createElement("img");
+        img.src = c.foto;
+        img.alt = c.fotoAlt || "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        a.appendChild(img);
+
+        var corpo = document.createElement("div");
+        corpo.className = "card-corpo";
+        var anos = document.createElement("div");
+        anos.className = "card-anos";
+        anos.textContent = c.anos;
+        corpo.appendChild(anos);
+        var h3 = document.createElement("h3");
+        h3.textContent = c.nome;
+        corpo.appendChild(h3);
+        var p = document.createElement("p");
+        p.textContent = c.chamada;
+        corpo.appendChild(p);
+        var link = document.createElement("span");
+        link.className = "card-link";
+        link.textContent = "Conhecer a história →";
+        corpo.appendChild(link);
+        a.appendChild(corpo);
+
+        grade.appendChild(a);
+      });
+    })();
+  </script>
 </body>
 </html>

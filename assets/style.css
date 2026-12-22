@@ -1,0 +1,436 @@
+/* História de Cantores — folha de estilos compartilhada
+   Paleta: preto, branco e verde militar. Sem frameworks. */
+
+:root {
+  --preto: #101210;
+  --preto-suave: #1a1d1a;
+  --branco: #fafaf7;
+  --papel: #f4f4ef;
+  --verde: #4b5320;
+  --verde-claro: #6b7a3a;
+  --verde-fundo: #eef0e4;
+  --cinza: #5a5e5a;
+  --linha: #dddcd2;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--preto-suave);
+  background: var(--branco);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--verde); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--verde-claro);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--preto);
+  color: var(--branco);
+  padding: .6rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- Navegação ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(16, 18, 16, .96);
+  color: var(--branco);
+}
+.nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: .7rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.nav .marca {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: .04em;
+  color: var(--branco);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav .marca strong { color: #c9d69a; font-weight: 600; }
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.nav ul a {
+  color: #e8e8e0;
+  text-decoration: none;
+  font-size: .92rem;
+  letter-spacing: .02em;
+}
+.nav ul a:hover { color: #c9d69a; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  color: var(--branco);
+  background:
+    linear-gradient(rgba(10, 12, 10, .72), rgba(10, 12, 10, .88)),
+    url("https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=2070&auto=format&fit=crop")
+      center / cover no-repeat,
+    var(--preto);
+  text-align: center;
+  padding: 7rem 1.25rem 5.5rem;
+}
+.hero .kicker {
+  text-transform: uppercase;
+  letter-spacing: .35em;
+  font-size: .78rem;
+  color: #c9d69a;
+  margin: 0 0 1rem;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 10vw, 6.5rem);
+  line-height: 1.02;
+  margin: 0;
+  color: var(--branco);
+  font-weight: 700;
+}
+.hero .nome-completo {
+  margin: 1rem 0 0;
+  font-size: 1.05rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #d8d8cc;
+}
+.hero .frase {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 3.5vw, 1.7rem);
+  margin: 2rem auto 0;
+  color: var(--branco);
+}
+.hero .nascimento { color: #c9d69a; margin-top: .8rem; font-size: .98rem; }
+
+/* ---------- Estrutura ---------- */
+.container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+section { padding: 4.5rem 0 1rem; }
+section:last-of-type { padding-bottom: 4.5rem; }
+
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  color: var(--preto);
+  margin: 0 0 .4rem;
+  line-height: 1.15;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  background: var(--verde);
+  margin-top: .8rem;
+}
+.secao-intro { color: var(--cinza); max-width: 46rem; margin: 1rem 0 2.2rem; }
+.intro-texto { font-size: 1.15rem; max-width: 48rem; }
+
+
+/* ---------- Fotografias ---------- */
+.foto { margin: 2rem 0 0; }
+.foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--papel);
+}
+.foto figcaption {
+  color: var(--cinza);
+  font-size: .88rem;
+  padding: .6rem 0 0;
+  border-top: 3px solid var(--verde);
+  margin-top: .6rem;
+  max-width: 52rem;
+}
+.foto .foto-legenda { color: var(--preto-suave); }
+.foto-principal img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.foto-trajetoria { max-width: 44rem; }
+.foto-trajetoria img {
+  max-height: 34rem;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.nota-fotos {
+  background: var(--verde-fundo);
+  border-left: 4px solid var(--verde);
+  padding: 1rem 1.2rem;
+  color: var(--preto-suave);
+  font-size: .95rem;
+  margin-top: 1.6rem;
+}
+
+/* ---------- Números ---------- */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+}
+.numero {
+  background: var(--papel);
+  border-top: 3px solid var(--verde);
+  padding: 1.2rem 1rem;
+}
+.numero .valor {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--preto);
+  line-height: 1.1;
+}
+.numero .rotulo { color: var(--cinza); font-size: .9rem; margin-top: .3rem; }
+
+/* ---------- Linha do tempo ---------- */
+.timeline { border-left: 2px solid var(--linha); margin-left: .5rem; }
+.timeline-item { position: relative; padding: 0 0 2.6rem 2.2rem; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: .45rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--verde);
+  border: 3px solid var(--branco);
+  box-shadow: 0 0 0 2px var(--linha);
+}
+.timeline-item .periodo {
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--verde);
+}
+.timeline-item h3 {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  color: var(--preto);
+  margin: .3rem 0 .6rem;
+}
+.timeline-item p { margin: 0; max-width: 52rem; }
+
+/* ---------- Vídeos ---------- */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.6rem;
+}
+.video-card { background: var(--papel); }
+.video-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--preto);
+}
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-info { padding: 1rem 1.1rem 1.2rem; }
+.video-info h3 { margin: 0 0 .25rem; font-size: 1.05rem; color: var(--preto); }
+.video-info .canal { color: var(--verde); font-size: .85rem; font-weight: 600; }
+.video-info p { margin: .45rem 0 0; color: var(--cinza); font-size: .93rem; }
+
+/* ---------- Discografia ---------- */
+.disco-decada { margin-bottom: 2.8rem; }
+.disco-decada > h3 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--branco);
+  background: var(--preto-suave);
+  margin: 0;
+  padding: .7rem 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.disco-decada > h3 .contagem {
+  font-family: var(--sans);
+  font-size: .85rem;
+  color: #c9d69a;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.album { border-bottom: 1px solid var(--linha); }
+.album summary {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .85rem .4rem;
+  cursor: pointer;
+  list-style: none;
+}
+.album summary::-webkit-details-marker { display: none; }
+.album summary:hover { background: var(--verde-fundo); }
+.album .ano {
+  font-weight: 700;
+  color: var(--verde);
+  min-width: 5.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.album .album-titulo { font-weight: 600; color: var(--preto); }
+.album .album-tipo { color: var(--cinza); font-size: .9rem; }
+.album .selo {
+  margin-left: auto;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--verde);
+  border: 1px solid var(--verde-claro);
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.album .faixas { padding: .2rem 1rem 1.2rem 6.6rem; }
+.album .faixas p { margin: 0 0 .5rem; color: var(--cinza); font-size: .9rem; }
+.album .faixas ol { margin: 0; padding-left: 1.4rem; columns: 2; column-gap: 3rem; }
+.album .faixas li { break-inside: avoid; padding: .12rem 0; }
+.nota-discografia {
+  background: var(--verde-fundo);
+  border-left: 4px solid var(--verde);
+  padding: 1rem 1.2rem;
+  color: var(--preto-suave);
+  font-size: .95rem;
+}
+
+/* ---------- Prêmios e fontes ---------- */
+.premios { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+.premios li {
+  padding: .7rem 0 .7rem 1.8rem;
+  position: relative;
+  border-bottom: 1px solid var(--linha);
+}
+.premios li::before {
+  content: "◆";
+  position: absolute;
+  left: .2rem;
+  color: var(--verde);
+  font-size: .8rem;
+  top: 1rem;
+}
+.fontes { list-style: none; margin: 0; padding: 0; }
+.fontes li { padding: .45rem 0; border-bottom: 1px solid var(--linha); }
+.fontes a { text-decoration: none; }
+.fontes a:hover { text-decoration: underline; }
+
+/* ---------- Rodapé ---------- */
+footer {
+  background: var(--preto);
+  color: #c9c9bc;
+  padding: 3rem 1.25rem;
+  text-align: center;
+}
+footer .marca { font-family: var(--serif); color: var(--branco); font-size: 1.2rem; }
+footer p { margin: .5rem auto 0; max-width: 40rem; font-size: .92rem; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 640px) {
+  .hero { padding: 4.5rem 1rem 3.5rem; }
+  section { padding-top: 3rem; }
+  .album summary { flex-wrap: wrap; gap: .3rem .8rem; }
+  .album .ano { min-width: auto; }
+  .album .selo { margin-left: 0; }
+  .album .faixas { padding-left: 1rem; }
+  .album .faixas ol { columns: 1; }
+  .nav ul { gap: .9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Página principal / grade de cantores ---------- */
+.hero-home { padding: 6rem 1.25rem 4.5rem; }
+.hero-home .frase { max-width: 44rem; }
+.grade-cantores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.6rem;
+  margin-top: 2.2rem;
+}
+.card-cantor {
+  display: block;
+  background: var(--papel);
+  text-decoration: none;
+  color: var(--preto-suave);
+  border-top: 3px solid var(--verde);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card-cantor:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(16,18,16,.14); }
+.card-cantor img {
+  display: block; width: 100%; aspect-ratio: 4 / 3;
+  object-fit: cover; object-position: center 25%; background: var(--linha);
+}
+.card-cantor .card-corpo { padding: 1.1rem 1.2rem 1.3rem; }
+.card-cantor .card-anos {
+  font-size: .8rem; font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--verde);
+}
+.card-cantor h3 {
+  font-family: var(--serif); font-size: 1.7rem; color: var(--preto);
+  margin: .25rem 0 .4rem; line-height: 1.1;
+}
+.card-cantor p { margin: 0; color: var(--cinza); font-size: .95rem; }
+.card-cantor .card-link {
+  display: inline-block; margin-top: .9rem; font-weight: 600; color: var(--verde);
+}
+.sobre-projeto { max-width: 48rem; font-size: 1.08rem; }
+.sobre-projeto li { margin-bottom: .4rem; }
+
+/* ---------- Outros cantores (rodapé) ---------- */
+.outros-cantores { max-width: 1080px; margin: 0 auto 2.5rem; text-align: left; }
+.outros-titulo {
+  font-size: .82rem; font-weight: 700; letter-spacing: .22em;
+  text-transform: uppercase; color: #c9d69a; margin-bottom: 1rem;
+}
+.outros-grade {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;
+}
+.outro-card {
+  display: flex; align-items: center; gap: .9rem;
+  background: var(--preto-suave); color: var(--branco);
+  text-decoration: none; padding: .7rem .9rem;
+}
+.outro-card:hover { background: #232823; }
+.outro-card img { width: 56px; height: 56px; object-fit: cover; object-position: center 25%; }
+.outro-texto { display: flex; flex-direction: column; }
+.outro-nome { font-family: var(--serif); font-size: 1.1rem; }
+.outro-anos { font-size: .82rem; color: #c9d69a; }
+.outro-home { justify-content: center; font-weight: 600; }
