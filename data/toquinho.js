@@ -9,6 +9,7 @@
    ============================================================ */
 
 window.ARTISTA = {
+  slug: "toquinho",
   nome: "Toquinho",
   nomeCompleto: "Antonio Pecci Filho",
   titulo: "O poeta do violão",
@@ -18,6 +19,10 @@ window.ARTISTA = {
     "Cantor, compositor, arranjador e violonista. Do Bom Retiro para os palcos do mundo: " +
     "a parceria histórica com Vinicius de Moraes, o fenômeno “Aquarela”, os clássicos " +
     "infantis que atravessaram gerações e uma carreira que segue ativa mais de seis décadas depois.",
+
+  trajetoriaIntro:
+    "Da infância no Bom Retiro aos 60 anos de carreira: os fatos principais de cada fase, " +
+    "pesquisados no site oficial, no Dicionário Cravo Albin, no IMMuB e em outras fontes citadas ao final da página.",
 
   /* Foto principal e fotos da trajetória: somente imagens de licença livre
      do Wikimedia Commons, com autor, licença e página do arquivo creditados

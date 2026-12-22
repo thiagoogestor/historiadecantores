@@ -53,6 +53,8 @@
   document.getElementById("hero-frase").textContent = "“" + A.frase + "”";
   document.getElementById("hero-nascimento").textContent = A.nascimento;
   document.getElementById("intro-texto").textContent = A.intro;
+  var trajIntro = document.getElementById("trajetoria-intro");
+  if (trajIntro && A.trajetoriaIntro) trajIntro.textContent = A.trajetoriaIntro;
   if (A.fotoPrincipal) {
     document.getElementById("foto-principal").appendChild(figuraFoto(A.fotoPrincipal, "foto foto-principal"));
   }
@@ -163,6 +165,32 @@
   A.premios.forEach(function (p) {
     premios.appendChild(el("li", null, p));
   });
+
+  /* Outros cantores (rodapé, a partir do registro data/artistas.js) */
+  var outros = document.getElementById("outros-cantores");
+  if (outros && window.ARTISTAS) {
+    outros.appendChild(el("div", "outros-titulo", "Continue explorando"));
+    var grade = el("div", "outros-grade");
+    window.ARTISTAS.forEach(function (c) {
+      if (c.slug === A.slug) return;
+      var a = el("a", "outro-card");
+      a.href = c.slug + ".html";
+      var img = document.createElement("img");
+      img.src = c.foto; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      a.appendChild(img);
+      var txt = el("span", "outro-texto");
+      txt.appendChild(el("span", "outro-nome", c.nome));
+      txt.appendChild(el("span", "outro-anos", c.anos));
+      a.appendChild(txt);
+      grade.appendChild(a);
+    });
+    var home = el("a", "outro-card outro-home");
+    home.href = "index.html";
+    home.appendChild(el("span", "outro-texto", "← Página principal"));
+    grade.appendChild(home);
+    outros.appendChild(grade);
+  }
 
   /* Fontes */
   var fontes = document.getElementById("fontes");
