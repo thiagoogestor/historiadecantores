@@ -1,0 +1,140 @@
+/* História de Cantores — renderização a partir de window.ARTISTA
+   (definido em data/<cantor>.js). A mesma lógica serve para
+   qualquer cantor do projeto: basta trocar o arquivo de dados. */
+
+(function () {
+  "use strict";
+  var A = window.ARTISTA;
+  if (!A) return;
+
+  function el(tag, classe, texto) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+
+  /* Hero */
+  document.getElementById("hero-kicker").textContent = A.titulo;
+  document.getElementById("hero-nome").textContent = A.nome;
+  document.getElementById("hero-nome-completo").textContent = A.nomeCompleto;
+  document.getElementById("hero-frase").textContent = "“" + A.frase + "”";
+  document.getElementById("hero-nascimento").textContent = A.nascimento;
+  document.getElementById("intro-texto").textContent = A.intro;
+
+  /* Números */
+  var numeros = document.getElementById("numeros");
+  A.numeros.forEach(function (n) {
+    var card = el("div", "numero");
+    card.appendChild(el("div", "valor", n.valor));
+    card.appendChild(el("div", "rotulo", n.rotulo));
+    numeros.appendChild(card);
+  });
+
+  /* Linha do tempo */
+  var timeline = document.getElementById("timeline");
+  A.linhaDoTempo.forEach(function (item) {
+    var div = el("article", "timeline-item");
+    div.appendChild(el("div", "periodo", item.periodo));
+    div.appendChild(el("h3", null, item.titulo));
+    div.appendChild(el("p", null, item.texto));
+    timeline.appendChild(div);
+  });
+
+  /* Vídeos (lazy load, domínio youtube-nocookie) */
+  var videos = document.getElementById("videos");
+  A.videos.forEach(function (v) {
+    var card = el("article", "video-card");
+    var embed = el("div", "video-embed");
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + v.id;
+    iframe.title = v.titulo + " — vídeo no YouTube";
+    iframe.loading = "lazy";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    embed.appendChild(iframe);
+    card.appendChild(embed);
+
+    var info = el("div", "video-info");
+    info.appendChild(el("h3", null, v.titulo));
+    info.appendChild(el("div", "canal", "Canal: " + v.canal));
+    info.appendChild(el("p", null, v.nota));
+    card.appendChild(info);
+    videos.appendChild(card);
+  });
+
+  /* Discografia por década, álbuns expansíveis */
+  var disco = document.getElementById("discografia");
+  A.discografia.forEach(function (grupo) {
+    var secao = el("div", "disco-decada");
+    var h3 = el("h3");
+    h3.appendChild(el("span", null, grupo.decada));
+    h3.appendChild(
+      el("span", "contagem", grupo.albuns.length + (grupo.albuns.length === 1 ? " álbum" : " álbuns"))
+    );
+    secao.appendChild(h3);
+
+    grupo.albuns.forEach(function (album) {
+      var details = el("details", "album");
+      var summary = document.createElement("summary");
+      summary.appendChild(el("span", "ano", album.ano));
+      summary.appendChild(el("span", "album-titulo", album.titulo));
+      summary.appendChild(el("span", "album-tipo", album.tipo));
+      var lista = album.faixas || album.destaques;
+      if (lista) {
+        summary.appendChild(
+          el("span", "selo", album.faixas ? "faixas completas" : "destaques")
+        );
+      }
+      details.appendChild(summary);
+
+      var corpo = el("div", "faixas");
+      if (lista) {
+        corpo.appendChild(
+          el(
+            "p",
+            null,
+            album.faixas
+              ? "Lista completa de faixas (verificada nas fontes):"
+              : "Faixas de destaque verificadas (não é a lista completa do álbum):"
+          )
+        );
+        var ol = document.createElement("ol");
+        lista.forEach(function (faixa) {
+          ol.appendChild(el("li", null, faixa));
+        });
+        corpo.appendChild(ol);
+      } else {
+        corpo.appendChild(
+          el("p", null, "Álbum verificado nas fontes; lista de faixas ainda não detalhada nesta página.")
+        );
+      }
+      details.appendChild(corpo);
+      secao.appendChild(details);
+    });
+
+    disco.appendChild(secao);
+  });
+
+  document.getElementById("nota-discografia").textContent = A.notaDiscografia;
+
+  /* Prêmios */
+  var premios = document.getElementById("premios");
+  A.premios.forEach(function (p) {
+    premios.appendChild(el("li", null, p));
+  });
+
+  /* Fontes */
+  var fontes = document.getElementById("fontes");
+  A.fontes.forEach(function (f) {
+    var li = document.createElement("li");
+    var a = el("a", null, f.nome);
+    a.href = f.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    li.appendChild(a);
+    fontes.appendChild(li);
+  });
+})();
