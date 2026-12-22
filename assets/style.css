@@ -154,6 +154,44 @@ h2::after {
 .secao-intro { color: var(--cinza); max-width: 46rem; margin: 1rem 0 2.2rem; }
 .intro-texto { font-size: 1.15rem; max-width: 48rem; }
 
+
+/* ---------- Fotografias ---------- */
+.foto { margin: 2rem 0 0; }
+.foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--papel);
+}
+.foto figcaption {
+  color: var(--cinza);
+  font-size: .88rem;
+  padding: .6rem 0 0;
+  border-top: 3px solid var(--verde);
+  margin-top: .6rem;
+  max-width: 52rem;
+}
+.foto .foto-legenda { color: var(--preto-suave); }
+.foto-principal img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.foto-trajetoria { max-width: 44rem; }
+.foto-trajetoria img {
+  max-height: 34rem;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.nota-fotos {
+  background: var(--verde-fundo);
+  border-left: 4px solid var(--verde);
+  padding: 1rem 1.2rem;
+  color: var(--preto-suave);
+  font-size: .95rem;
+  margin-top: 1.6rem;
+}
+
 /* ---------- Números ---------- */
 .numeros {
   display: grid;

@@ -19,6 +19,19 @@ window.ARTISTA = {
     "a parceria histórica com Vinicius de Moraes, o fenômeno “Aquarela”, os clássicos " +
     "infantis que atravessaram gerações e uma carreira que segue ativa mais de seis décadas depois.",
 
+  /* Foto principal e fotos da trajetória: somente imagens de licença livre
+     do Wikimedia Commons, com autor, licença e página do arquivo creditados
+     na legenda. Estrutura reutilizável para os próximos cantores. */
+  fotoPrincipal: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Toquinho-75_%2827422146651%29.jpg/1280px-Toquinho-75_%2827422146651%29.jpg",
+    alt: "Toquinho tocando violão e cantando ao microfone durante uma apresentação em 2016",
+    legenda: "Toquinho em apresentação, 2016.",
+    credito: "Relicário",
+    licenca: "CC BY 2.0",
+    licencaUrl: "https://creativecommons.org/licenses/by/2.0/deed.pt_BR",
+    fonteUrl: "https://commons.wikimedia.org/wiki/File:Toquinho-75_(27422146651).jpg"
+  },
+
   numeros: [
     { valor: "1946", rotulo: "nascimento, em São Paulo" },
     { valor: "≈120", rotulo: "canções com Vinicius de Moraes" },
@@ -49,6 +62,15 @@ window.ARTISTA = {
     },
     {
       periodo: "Anos 1970",
+      foto: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Vinicius_de_Moraes_e_Toquinho%2C_1973.jpg/960px-Vinicius_de_Moraes_e_Toquinho%2C_1973.jpg",
+        alt: "Vinicius de Moraes e Toquinho se apresentando juntos em 1973, em fotografia em preto e branco",
+        legenda: "Vinicius de Moraes e Toquinho, agosto de 1973 — a dupla que compôs cerca de 120 canções.",
+        credito: "Acervo Arquivo Nacional (fotógrafo desconhecido)",
+        licenca: "domínio público",
+        licencaUrl: "https://commons.wikimedia.org/wiki/File:Vinicius_de_Moraes_e_Toquinho,_1973.jpg",
+        fonteUrl: "https://commons.wikimedia.org/wiki/File:Vinicius_de_Moraes_e_Toquinho,_1973.jpg"
+      },
       titulo: "A era de ouro com Vinicius de Moraes",
       texto:
         "De volta ao Brasil em 1970, lança o segundo LP solo, no qual “Que maravilha” se torna seu primeiro grande sucesso. No mesmo ano, Vinicius de Moraes o convida para acompanhar Maria Creuza numa temporada na boate La Fusa, em Buenos Aires. Nasce ali a dupla Toquinho & Vinicius. " +
@@ -77,6 +99,15 @@ window.ARTISTA = {
     },
     {
       periodo: "Anos 2000",
+      foto: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Badi_Assad_e_Toquinho.jpg",
+        alt: "Toquinho e a violonista Badi Assad tocando juntos no palco em São João da Boa Vista, em 2009",
+        legenda: "Com Badi Assad na 32ª Semana Guiomar Novaes, em São João da Boa Vista, 7 de setembro de 2009.",
+        credito: "Gustavojazra",
+        licenca: "CC BY-SA 3.0",
+        licencaUrl: "https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR",
+        fonteUrl: "https://commons.wikimedia.org/wiki/File:Badi_Assad_e_Toquinho.jpg"
+      },
       titulo: "DVD pioneiro, orquestras e 40 anos de música",
       texto:
         "Em 2000, lança o que as fontes descrevem como o primeiro DVD produzido no Brasil, comemorando 35 anos de carreira. Inicia a parceria com Paulo César Pinheiro, que renderia o álbum “Mosaico”, e multiplica os projetos com orquestras: “Toquinho e Orquestra Jazz Sinfônica” (2002) e as versões orquestrais de “Herdeiros do futuro” com o Projeto Guri. " +
@@ -85,6 +116,15 @@ window.ARTISTA = {
     },
     {
       periodo: "Anos 2010",
+      foto: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Toquinho_Cremona_5th_aug_2010.jpg/960px-Toquinho_Cremona_5th_aug_2010.jpg",
+        alt: "Toquinho cantando e tocando violão em show em Cremona, na Itália, em 2010",
+        legenda: "Show em Cremona, Itália, 5 de agosto de 2010 — a ligação com a Itália atravessa toda a carreira.",
+        credito: "Rei Momo",
+        licenca: "domínio público",
+        licencaUrl: "https://commons.wikimedia.org/wiki/File:Toquinho_Cremona_5th_aug_2010.jpg",
+        fonteUrl: "https://commons.wikimedia.org/wiki/File:Toquinho_Cremona_5th_aug_2010.jpg"
+      },
       titulo: "Homenagens, 50 anos de carreira e reconhecimento",
       texto:
         "Em 2010, assina as versões brasileiras das canções do musical “Cats”. Grava com Paulo Ricardo um álbum de releituras de Vinicius (2011) e lança “Quem viver verá”, de inéditas com parceiros como Carlinhos Vergueiro, Eduardo Gudin e Francis Hime. " +
@@ -93,6 +133,15 @@ window.ARTISTA = {
     },
     {
       periodo: "Anos 2020 – hoje",
+      foto: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/TOQUINHO_piacenza_27_lug_2022_01.jpg/960px-TOQUINHO_piacenza_27_lug_2022_01.jpg",
+        alt: "Toquinho e a cantora Camilla Faustino se apresentando em Piacenza, na Itália, em 2022",
+        legenda: "Com Camilla Faustino em Piacenza, Itália, 27 de julho de 2022.",
+        credito: "Rei Momo",
+        licenca: "CC0 (domínio público)",
+        licencaUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR",
+        fonteUrl: "https://commons.wikimedia.org/wiki/File:TOQUINHO_piacenza_27_lug_2022_01.jpg"
+      },
       titulo: "Grammy Latino e 60 anos de carreira",
       texto:
         "Em 2020, lança “A arte de viver”, álbum de inéditas com letras de Paulo César Pinheiro. No mesmo ano, apresenta-se com Yamandu Costa no Rio Montreux Jazz Festival; a gravação vira o álbum “Bachianinha”, vencedor do Grammy Latino 2021 de Melhor Álbum Instrumental. " +
@@ -239,8 +288,15 @@ window.ARTISTA = {
     { nome: "Itaú Cultural — biografia resumida (2016)", url: "https://www.itaucultural.org.br/orquestra-furiosa-e-toquinho?p=2" },
     { nome: "Latin Grammy — Toquinho", url: "https://www.latingrammy.com/en/artists/toquinho-39816/" },
     { nome: "Discografia Brasileira (Discos do Brasil)", url: "https://discografia.discosdobrasil.com.br/musico/6829" },
-    { nome: "Discogs — fichas de álbuns (listas de faixas)", url: "https://www.discogs.com/artist/23478" }
+    { nome: "Discogs — fichas de álbuns (listas de faixas)", url: "https://www.discogs.com/artist/23478" },
+    { nome: "Wikimedia Commons — categoria Toquinho (fotografias de licença livre)", url: "https://commons.wikimedia.org/wiki/Category:Toquinho" }
   ],
+
+  notaFotos:
+    "Fotografias: somente imagens de licença livre do Wikimedia Commons, creditadas em cada legenda " +
+    "com autor, licença e link para a página do arquivo. A foto principal (2016) é de Relicário, CC BY 2.0; " +
+    "a de 1973 com Vinicius é do Acervo Arquivo Nacional, em domínio público; as demais são de Gustavojazra " +
+    "(CC BY-SA 3.0) e Rei Momo (domínio público/CC0).",
 
   notaDiscografia:
     "Discografia verificada item a item nas fontes acima: 86 álbuns e projetos, incluindo colaborações, trilhas, infantis, ao vivo, versões estrangeiras e coletâneas. " +

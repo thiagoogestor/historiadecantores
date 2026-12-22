@@ -14,6 +14,38 @@
     return e;
   }
 
+
+  /* Fotografia com legenda e crédito (licença livre, ex.: Wikimedia Commons).
+     Espera { src, alt, legenda, credito, licenca, licencaUrl, fonteUrl }. */
+  function figuraFoto(foto, classe) {
+    var figure = el("figure", classe);
+    var img = document.createElement("img");
+    img.src = foto.src;
+    img.alt = foto.alt;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    figure.appendChild(img);
+
+    var caption = el("figcaption");
+    caption.appendChild(el("span", "foto-legenda", foto.legenda));
+    caption.appendChild(document.createTextNode(" Foto: " + foto.credito + ", "));
+    var lic = el("a", null, foto.licenca);
+    lic.href = foto.licencaUrl;
+    lic.target = "_blank";
+    lic.rel = "noopener noreferrer license";
+    caption.appendChild(lic);
+    caption.appendChild(document.createTextNode(", via "));
+    var fonte = el("a", null, "Wikimedia Commons");
+    fonte.href = foto.fonteUrl;
+    fonte.target = "_blank";
+    fonte.rel = "noopener noreferrer";
+    caption.appendChild(fonte);
+    caption.appendChild(document.createTextNode("."));
+    figure.appendChild(caption);
+    return figure;
+  }
+
   /* Hero */
   document.getElementById("hero-kicker").textContent = A.titulo;
   document.getElementById("hero-nome").textContent = A.nome;
@@ -21,6 +53,9 @@
   document.getElementById("hero-frase").textContent = "“" + A.frase + "”";
   document.getElementById("hero-nascimento").textContent = A.nascimento;
   document.getElementById("intro-texto").textContent = A.intro;
+  if (A.fotoPrincipal) {
+    document.getElementById("foto-principal").appendChild(figuraFoto(A.fotoPrincipal, "foto foto-principal"));
+  }
 
   /* Números */
   var numeros = document.getElementById("numeros");
@@ -38,6 +73,7 @@
     div.appendChild(el("div", "periodo", item.periodo));
     div.appendChild(el("h3", null, item.titulo));
     div.appendChild(el("p", null, item.texto));
+    if (item.foto) div.appendChild(figuraFoto(item.foto, "foto foto-trajetoria"));
     timeline.appendChild(div);
   });
 
@@ -119,6 +155,8 @@
   });
 
   document.getElementById("nota-discografia").textContent = A.notaDiscografia;
+  var notaFotos = document.getElementById("nota-fotos");
+  if (notaFotos && A.notaFotos) notaFotos.textContent = A.notaFotos;
 
   /* Prêmios */
   var premios = document.getElementById("premios");

@@ -38,6 +38,11 @@ data/toquinho.js    → TODOS os dados do Toquinho (bio, vídeos, discografia…
   lista integral verificada; “destaques”, apenas faixas de destaque.
 - **Vídeos**: somente embeds testados um a um (disponíveis e incorporáveis),
   preferindo canais oficiais e gravadoras.
+- **Fotografias**: somente imagens de licença livre verificada (ex.: Wikimedia
+  Commons), com autor, licença e link do arquivo creditados na legenda.
+  Nos dados, `fotoPrincipal` e o campo opcional `foto` de cada fase da
+  `linhaDoTempo` carregam `src`, `alt`, `legenda`, `credito`, `licenca`,
+  `licencaUrl` e `fonteUrl`.
 - **Tecnologia**: HTML/CSS/JS puro, sem frameworks — rápido, acessível
   (âncoras, foco visível, `details/summary`, lazy load nos vídeos) e fácil de manter.
 
